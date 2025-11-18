@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+    .box {
+        background: white;
+        width: 100%;
+        max-width: 600px;
+        padding: 60px 40px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        text-align: center;
+        animation: slideUp 0.6s ease;
+    }
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .success-icon {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px;
+        animation: scaleIn 0.5s ease 0.3s both;
+    }
+    @keyframes scaleIn {
+        from {
+            transform: scale(0);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+    .success-icon i {
+        color: white;
+        font-size: 60px;
+    }
+    h1 {
+        color: #667eea;
+        font-size: 42px;
+        margin-bottom: 20px;
+        animation: fadeIn 0.5s ease 0.5s both;
+    }
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    p {
+        color: #666;
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+    .order-details {
+        background: #f8f9ff;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 30px 0;
+        border-left: 4px solid #667eea;
+    }
+    .order-details h3 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 20px;
+    }
+    .order-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 10px 0;
+        color: #555;
+    }
+    .order-info i {
+        color: #667eea;
+        margin-right: 8px;
+    }
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 16px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 16px;
+        box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102,126,234,0.5);
+    }
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    .btn-secondary:hover {
+        background: #f8f9ff;
+    }
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #667eea;
+        position: absolute;
+        animation: fall 3s linear;
+    }
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <div class="success-icon">
+        <i class="fas fa-check"></i>
+    </div>
+    <h1>Thank You!</h1>
+    <p>Your order has been placed successfully. We're excited to deliver your premium products!</p>
+    
+    <div class="order-details">
+        <h3><i class="fas fa-box"></i> Order Information</h3>
+        <div class="order-info">
+            <span><i class="fas fa-hashtag"></i> Order Number:</span>
+            <strong>#ORD-<span id="orderNum"></span></strong>
+        </div>
+        <div class="order-info">
+            <span><i class="fas fa-clock"></i> Estimated Delivery:</span>
+            <strong>3-5 Business Days</strong>
+        </div>
+        <div class="order-info">
+            <span><i class="fas fa-envelope"></i> Confirmation Email:</span>
+            <strong>Sent to your inbox</strong>
+        </div>
+    </div>
+    
+    <div class="btn-group">
+        <a href="index.html" class="btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        <a href="products.html" class="btn btn-secondary">
+            <i class="fas fa-shopping-bag"></i> Continue Shopping
+        </a>
+    </div>
+</div>
+
+<script>
+    // Generate random order number
+    document.getElementById('orderNum').textContent = Math.floor(100000 + Math.random() * 900000);
+    
+    // Create confetti effect
+    function createConfetti() {
+        const colors = ['#667eea', '#764ba2', '#ffd700', '#ff6b6b', '#4ecdc4'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }, i * 30);
+        }
+    }
+    
+    createConfetti();
+</script>
+
+</body>
+</html>
